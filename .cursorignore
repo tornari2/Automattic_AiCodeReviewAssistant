@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+/build
+/dist
+/.next
+/out
+
+# Environment files
+.env
+.env*.local
+
+# Logs
+*.log
+logs/
+
+# Cache directories
+.cache
+.parcel-cache
+.npm
+.eslintcache
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Testing
+/coverage
+*.lcov
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Large generated files
+*.map
+*.bundle.js
+
+# Package manager files (optional - uncomment if you want to ignore)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+

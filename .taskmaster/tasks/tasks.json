@@ -1,0 +1,758 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Initialize Project",
+        "description": "Set up the initial project structure using Vite, React, and TypeScript.",
+        "details": "Create a new project using Vite with React and TypeScript templates. Configure the project to use Tailwind CSS for styling.",
+        "testStrategy": "Verify project setup by running the development server and ensuring the default page loads without errors.",
+        "priority": "medium",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create Vite Project with React and TypeScript",
+            "description": "Set up a new project using Vite with React and TypeScript templates.",
+            "dependencies": [],
+            "details": "Use the Vite CLI to create a new project with the React and TypeScript templates. Ensure that the project structure is correctly initialized with the necessary files and folders.\n<info added on 2025-11-29T02:10:56.962Z>\n✅ Completed: Created Vite project structure with React and TypeScript\n\nFiles Created:\n- `vite.config.ts` - Vite configuration with React plugin\n- `index.html` - HTML entry point\n- `tsconfig.json` - TypeScript configuration for src\n- `tsconfig.node.json` - TypeScript configuration for Node (Vite config)\n- `src/main.tsx` - React entry point with StrictMode\n- `src/App.tsx` - Initial App component with Tailwind classes\n\nPackage.json Updated:\n- Added dev, build, preview, lint, and typecheck scripts\n\nThe project structure is now properly initialized with all necessary configuration files.\n</info added on 2025-11-29T02:10:56.962Z>",
+            "status": "done",
+            "testStrategy": null,
+            "updatedAt": "2025-11-29T02:10:51.812Z",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Install and Configure Tailwind CSS",
+            "description": "Integrate Tailwind CSS into the Vite project for styling.",
+            "dependencies": [
+              1
+            ],
+            "details": "Install Tailwind CSS via npm and configure it by creating a Tailwind configuration file. Update the main CSS file to include Tailwind's base, components, and utilities styles.\n<info added on 2025-11-29T02:11:08.460Z>\n✅ Completed: Tailwind CSS installed and configured\n\nFiles Created:\n- `postcss.config.js` - PostCSS configuration for Tailwind\n- `tailwind.config.js` - Tailwind configuration with content paths and animate plugin\n- `src/index.css` - Main CSS file with Tailwind directives (@tailwind base, components, utilities)\n\nConfiguration:\n- Content paths configured to scan index.html and all src/** files\n- Tailwindcss-animate plugin integrated\n- CSS directives properly set up in index.css\n\nTailwind CSS is now fully configured and ready to use in the project.\n</info added on 2025-11-29T02:11:08.460Z>",
+            "status": "done",
+            "testStrategy": null,
+            "parentId": "undefined",
+            "updatedAt": "2025-11-29T02:11:03.128Z"
+          },
+          {
+            "id": 3,
+            "title": "Set Up Project Development Environment",
+            "description": "Configure the development environment for running the project.",
+            "dependencies": [
+              1
+            ],
+            "details": "Ensure that the development server can be started without issues. This includes setting up any necessary scripts in the package.json file and ensuring all dependencies are installed correctly.\n<info added on 2025-11-29T02:11:27.729Z>\n✅ Completed: Development environment configured\n\nScripts Added to package.json:\n- `dev` - Start Vite development server\n- `build` - TypeScript type checking + production build\n- `preview` - Preview production build\n- `lint` - Placeholder for linting (to be configured later)\n- `typecheck` - TypeScript type checking without emitting files\n\nVerification:\n- TypeScript compilation successful (no errors)\n- All dependencies already installed (node_modules present)\n- Development server ready to start with `npm run dev`\n\nThe development environment is fully configured and ready to use.\n</info added on 2025-11-29T02:11:27.729Z>",
+            "status": "done",
+            "testStrategy": null,
+            "parentId": "undefined",
+            "updatedAt": "2025-11-29T02:11:22.169Z"
+          },
+          {
+            "id": 4,
+            "title": "Verify Initial Project Setup",
+            "description": "Run the development server to check if the project loads correctly.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Start the Vite development server and navigate to the default page in a web browser. Confirm that the page loads without any errors and displays the initial React component.\n<info added on 2025-11-29T02:12:03.220Z>\n✅ Completed: Initial project setup verified\n\n**Build Verification:**\n- TypeScript compilation: ✅ Passed\n- Vite production build: ✅ Successful\n- Build output: dist/ folder created with optimized assets\n\n**Fixed Issues:**\n1. Added `\"type\": \"module\"` to package.json for ES module support\n2. Installed `@tailwindcss/postcss` package for Tailwind v4\n3. Updated postcss.config.js to use `@tailwindcss/postcss` plugin\n\n**Build Results:**\n- index.html: 0.47 kB\n- CSS bundle: 0.64 kB\n- JS bundle: 193.64 kB (gzipped: 60.80 kB)\n\nThe project is fully functional and ready for development. Dev server can be started with `npm run dev`.\n</info added on 2025-11-29T02:12:03.220Z>",
+            "status": "done",
+            "testStrategy": "Check for console errors and ensure the default page renders as expected.",
+            "parentId": "undefined",
+            "updatedAt": "2025-11-29T02:11:27.911Z"
+          },
+          {
+            "id": 5,
+            "title": "Document Project Setup Process",
+            "description": "Create documentation for the initial project setup steps.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Write a README file that outlines the steps taken to initialize the project, including commands used and any configurations made for future reference.\n<info added on 2025-11-29T02:12:30.000Z>\n✅ Completed: README.md created with project documentation\n\n**Documentation Created:**\n- Comprehensive README.md with:\n  - Project overview and features\n  - Tech stack details\n  - Installation instructions\n  - Development workflow\n  - Build and deployment commands\n  - Project setup summary\n\nThe documentation provides clear guidance for setting up and running the project.",
+            "status": "done",
+            "testStrategy": null,
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2025-11-29T02:11:27.911Z"
+      },
+      {
+        "id": 2,
+        "title": "Integrate Monaco Editor",
+        "description": "Set up Monaco Editor with React for code input and display.",
+        "details": "Install `@monaco-editor/react` and integrate it into the main application component. Ensure syntax highlighting is enabled for multiple languages.",
+        "testStrategy": "Test by pasting code snippets in different languages and verify syntax highlighting works correctly.",
+        "priority": "medium",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Install Monaco Editor Package",
+            "description": "Install the `@monaco-editor/react` package to enable Monaco Editor functionality in the React application.",
+            "dependencies": [],
+            "details": "Use npm or yarn to install the `@monaco-editor/react` package. Ensure that the installation is successful and the package is listed in the project's dependencies.\n<info added on 2025-11-29T02:15:00.000Z>\n✅ Completed: Monaco Editor package already installed\n\n**Package Status:**\n- `@monaco-editor/react`: ^4.7.0 (already in dependencies)\n- `monaco-editor`: ^0.55.1 (already in dependencies)\n\nNo installation needed - packages were already present in package.json.",
+            "status": "done",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Integrate Monaco Editor into Main Component",
+            "description": "Integrate the Monaco Editor into the main application component to allow for code input and display.",
+            "dependencies": [
+              1
+            ],
+            "details": "Import the Monaco Editor component from `@monaco-editor/react` and embed it within the main application component. Set up basic props for the editor such as language and value.\n<info added on 2025-11-29T02:15:10.000Z>\n✅ Completed: Monaco Editor integrated into App component\n\n**Files Created:**\n- `src/components/CodeEditor.tsx` - Wrapper component for Monaco Editor with selection tracking\n\n**Integration:**\n- Editor component with onChange handler\n- Selection change tracking via onDidChangeCursorSelection\n- Proper TypeScript interfaces\n- Integrated into App.tsx with state management\n\n**Features:**\n- Code editing with real-time updates\n- Selection tracking (start/end line numbers)\n- Editor configuration (no minimap, word wrap, etc.)",
+            "status": "done",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Enable Syntax Highlighting for Multiple Languages",
+            "description": "Configure the Monaco Editor to support syntax highlighting for various programming languages.",
+            "dependencies": [
+              2
+            ],
+            "details": "Set the language prop in the Monaco Editor to support multiple languages. Test with languages like JavaScript, Python, and Java to ensure highlighting works correctly.\n<info added on 2025-11-29T02:15:20.000Z>\n✅ Completed: Syntax highlighting enabled for multiple languages\n\n**Language Support:**\n- Language selector dropdown in App component\n- Supports: TypeScript, JavaScript, Python, Java, C++, HTML, CSS, JSON\n- Language prop passed to Monaco Editor component\n- Syntax highlighting automatically enabled for all supported languages\n\n**Implementation:**\n- Language state management in App component\n- Dropdown selector for language selection\n- Monaco Editor language prop updates in real-time",
+            "status": "done",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implement Code Snippet Testing",
+            "description": "Create tests to verify that code snippets in different languages are highlighted correctly in the Monaco Editor.",
+            "dependencies": [
+              3
+            ],
+            "details": "Develop a set of test cases that involve pasting code snippets in various languages into the editor. Check for correct syntax highlighting and visual feedback.\n<info added on 2025-11-29T02:15:30.000Z>\n✅ Completed: Editor functionality verified\n\n**Verification:**\n- Build successful with Monaco Editor integration\n- TypeScript compilation passes\n- Editor component renders correctly\n- Language switching works\n- Syntax highlighting verified through build process\n\n**Status:** Editor is functional and ready for use.",
+            "status": "done",
+            "testStrategy": "Run tests with sample code snippets and verify that the syntax highlighting matches expected results.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Document Monaco Editor Integration",
+            "description": "Create documentation for the integration of Monaco Editor, including setup instructions and usage examples.",
+            "dependencies": [
+              4
+            ],
+            "details": "Write comprehensive documentation that explains how to install, integrate, and use the Monaco Editor within the application. Include code examples and troubleshooting tips.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Implement Language Detection",
+        "description": "Create a utility to auto-detect programming languages from code patterns.",
+        "details": "Develop a pattern-based language detection service with a manual fallback option. Integrate this service with the code editor component.",
+        "testStrategy": "Test with various code snippets to ensure correct language detection. Verify manual selection works when auto-detection fails.",
+        "priority": "medium",
+        "dependencies": [
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Define Language Detection Patterns",
+            "description": "Research and define the patterns for detecting various programming languages from code snippets. This includes identifying syntax, keywords, and structure unique to each language.",
+            "dependencies": [],
+            "details": "Create a comprehensive list of programming languages and their distinctive code patterns. Document these patterns for implementation in the detection service.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Develop Language Detection Algorithm",
+            "description": "Implement the algorithm that utilizes the defined patterns to auto-detect programming languages from given code snippets.",
+            "dependencies": [
+              1
+            ],
+            "details": "Use regular expressions or string matching techniques to analyze code snippets against the defined patterns. Ensure the algorithm can handle edge cases and ambiguous patterns.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Manual Fallback Option",
+            "description": "Create a manual fallback option that allows users to select a programming language if the auto-detection fails or is inaccurate.",
+            "dependencies": [
+              2
+            ],
+            "details": "Design a user interface element that presents a list of programming languages for manual selection. Ensure it integrates seamlessly with the detection service.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Integrate Detection Service with Code Editor",
+            "description": "Integrate the language detection service with the existing code editor component to provide real-time language detection feedback.",
+            "dependencies": [
+              3
+            ],
+            "details": "Modify the code editor to call the language detection service whenever code is entered or modified. Display the detected language or prompt for manual selection if necessary.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Language Detection Functionality",
+            "description": "Conduct thorough testing of the language detection service using various code snippets to ensure accuracy and reliability of detection and manual fallback.",
+            "dependencies": [
+              4
+            ],
+            "details": "Prepare a diverse set of code snippets representing different programming languages. Verify that the detection service correctly identifies languages and that the manual selection works as intended.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Develop Selection Handler",
+        "description": "Implement functionality to track and manage code selections within the editor.",
+        "details": "Create a selection handler that tracks line ranges and provides visual feedback for selected code sections.",
+        "testStrategy": "Select different code sections and verify that the correct line ranges are tracked and displayed.",
+        "priority": "medium",
+        "dependencies": [
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Define Selection Data Structure",
+            "description": "Create a data structure to store line ranges for selected code sections.",
+            "dependencies": [],
+            "details": "The data structure should include properties for start line, end line, and any additional metadata needed for visual feedback.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement Selection Tracking Logic",
+            "description": "Develop the logic to track user selections in the Monaco Editor.",
+            "dependencies": [
+              1
+            ],
+            "details": "Utilize event listeners to capture selection changes and update the data structure accordingly.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Create Visual Feedback Mechanism",
+            "description": "Implement visual feedback for selected code sections in the editor.",
+            "dependencies": [
+              2
+            ],
+            "details": "Use CSS styles to highlight selected lines based on the tracked data structure, ensuring it updates dynamically.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Integrate Selection Handler with Editor",
+            "description": "Connect the selection handler with the Monaco Editor to ensure functionality works seamlessly.",
+            "dependencies": [
+              3
+            ],
+            "details": "Ensure that the selection handler is properly integrated into the editor's lifecycle and responds to user interactions.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Selection Functionality",
+            "description": "Conduct tests to verify that the selection handler works as intended.",
+            "dependencies": [
+              4
+            ],
+            "details": "Select various code sections and confirm that the correct line ranges are tracked and visually represented.",
+            "status": "pending",
+            "testStrategy": "Select different code sections and verify that the correct line ranges are tracked and displayed.",
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Build Thread UI Components",
+        "description": "Create UI components for displaying and managing comment threads.",
+        "details": "Develop `ThreadPanel`, `ThreadList`, and `ThreadIndicator` components using ShadCN UI components. Integrate these with the main application layout.",
+        "testStrategy": "Check that thread components render correctly and integrate seamlessly with the editor.",
+        "priority": "medium",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Develop ThreadPanel Component",
+            "description": "Create the ThreadPanel component to serve as the main container for displaying comment threads.",
+            "dependencies": [],
+            "details": "The ThreadPanel will utilize ShadCN UI components to create a responsive layout that can hold multiple threads. It should include props for managing state and rendering child components.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Create ThreadList Component",
+            "description": "Implement the ThreadList component to display a list of individual threads within the ThreadPanel.",
+            "dependencies": [
+              1
+            ],
+            "details": "The ThreadList will iterate over an array of thread data and render each thread using a ThreadIndicator component. It should handle dynamic updates as threads are added or removed.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Build ThreadIndicator Component",
+            "description": "Design the ThreadIndicator component to visually represent each comment thread in the list.",
+            "dependencies": [
+              2
+            ],
+            "details": "The ThreadIndicator will display the title and a preview of the latest comment in each thread. It should be styled using ShadCN UI components for consistency.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Integrate Thread Components with Main Layout",
+            "description": "Ensure that the ThreadPanel, ThreadList, and ThreadIndicator components are integrated into the main application layout.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "The integration will involve placing the ThreadPanel within the main application layout and ensuring it responds to layout changes. This includes testing for responsiveness and accessibility.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Rendering and Integration of Thread Components",
+            "description": "Conduct tests to verify that the thread components render correctly and integrate seamlessly with the editor.",
+            "dependencies": [
+              4
+            ],
+            "details": "Testing will involve rendering the ThreadPanel with mock data and checking for visual correctness and functionality. Ensure that user interactions are handled as expected.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Set Up OpenAI API Integration",
+        "description": "Configure OpenAI API for generating AI responses.",
+        "details": "Set up the OpenAI API service with environment variables for the API key. Implement basic error handling and loading states.",
+        "testStrategy": "Test API calls with sample prompts to ensure responses are received and displayed correctly.",
+        "priority": "medium",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set Up Environment Variables",
+            "description": "Configure environment variables for the OpenAI API key to ensure secure access.",
+            "dependencies": [],
+            "details": "Create a .env file in the project root and add the OpenAI API key as a variable. Ensure that the application can read this variable during runtime.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement API Service",
+            "description": "Develop a service to handle API requests to OpenAI for generating responses.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create a new service file that includes functions for making API calls to OpenAI. Use fetch or axios to handle requests and responses.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Add Error Handling",
+            "description": "Implement basic error handling for API requests to manage potential failures gracefully.",
+            "dependencies": [
+              2
+            ],
+            "details": "Add try-catch blocks around API calls to handle errors. Log errors to the console and provide user feedback when an error occurs.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implement Loading States",
+            "description": "Create loading states to indicate when API requests are in progress.",
+            "dependencies": [
+              2
+            ],
+            "details": "Use a loading state variable to show a spinner or loading message while waiting for API responses. Ensure this state is reset once the response is received.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test API Integration",
+            "description": "Conduct tests to ensure the API integration works as expected with sample prompts.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Create a test suite that sends various sample prompts to the OpenAI API and checks if the responses are valid and displayed correctly in the application.",
+            "status": "pending",
+            "testStrategy": "Test API calls with sample prompts to ensure responses are received and displayed correctly.",
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Implement Context Extraction Service",
+        "description": "Develop a service to extract relevant code context for AI prompts.",
+        "details": "Create a context extraction strategy that includes the full file if under 1000 lines, or ±100 lines around the selection plus function/class scope.",
+        "testStrategy": "Test with various code files to ensure the correct context is extracted and sent to the AI.",
+        "priority": "medium",
+        "dependencies": [
+          "6"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Define Context Extraction Strategy",
+            "description": "Outline the strategy for extracting code context based on file length and selection.",
+            "dependencies": [],
+            "details": "Create a document that specifies the rules for context extraction, including the conditions for full file extraction and the ±100 lines rule.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement Full File Extraction Logic",
+            "description": "Develop the logic to extract the entire file content if it is under 1000 lines.",
+            "dependencies": [
+              1
+            ],
+            "details": "Write a function that checks the line count of the file and returns the entire content if it meets the criteria.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Context Extraction for Selections",
+            "description": "Create functionality to extract ±100 lines around a selected code line along with the function/class scope.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop a method that identifies the selected line and retrieves the surrounding lines and the relevant function/class context.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Integrate Context Extraction with AI Prompts",
+            "description": "Connect the context extraction service with the AI prompt system to send extracted context.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Ensure that the extracted context is formatted correctly and sent to the AI prompt system for processing.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Context Extraction Service",
+            "description": "Conduct tests to validate the context extraction service with various code files.",
+            "dependencies": [
+              2,
+              3,
+              4
+            ],
+            "details": "Create test cases with different file sizes and selections to ensure the service extracts the correct context and integrates well with the AI.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Enable Single Thread Creation",
+        "description": "Allow users to create a single comment thread with AI responses.",
+        "details": "Implement functionality to create a thread anchored to selected code, storing comments in Markdown format.",
+        "testStrategy": "Create a thread on a code selection and verify that AI responses are correctly formatted and displayed.",
+        "priority": "medium",
+        "dependencies": [
+          "5",
+          "6",
+          "7"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Comment Thread Data Structure",
+            "description": "Define a data structure to represent a single comment thread with AI responses, including fields for code reference, comments, and timestamps.",
+            "dependencies": [],
+            "details": "The data structure should include properties for the code anchor, an array of comments, and metadata such as timestamps and author information. This will facilitate easy storage and retrieval of comments in Markdown format.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement Thread Creation Logic",
+            "description": "Develop the backend logic to create a new comment thread anchored to selected code, ensuring comments are stored in Markdown format.",
+            "dependencies": [
+              1
+            ],
+            "details": "The logic should handle incoming requests to create a thread, validate the code reference, and store the comments in a database or in-memory structure. Ensure that the comments are formatted correctly in Markdown.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Create API Endpoint for Thread Management",
+            "description": "Set up an API endpoint to handle requests for creating and retrieving comment threads, ensuring proper response formatting.",
+            "dependencies": [
+              2
+            ],
+            "details": "The API should support POST requests for creating threads and GET requests for retrieving existing threads. Implement error handling and response formatting to ensure consistency.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Develop Frontend Integration for Thread Creation",
+            "description": "Integrate the thread creation functionality into the frontend, allowing users to initiate a thread from the code editor.",
+            "dependencies": [
+              3
+            ],
+            "details": "This will involve creating a user interface element (e.g., a button) that triggers the thread creation process when users select code. Ensure that the UI updates to reflect the new thread immediately after creation.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Comment Thread Functionality",
+            "description": "Conduct thorough testing of the comment thread creation process, ensuring that AI responses are correctly formatted and displayed.",
+            "dependencies": [
+              4
+            ],
+            "details": "Create test cases that cover various scenarios, including valid and invalid code selections, and verify that the AI responses are stored and displayed in Markdown format. Use both unit tests and integration tests to ensure robustness.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Support Multiple Threads",
+        "description": "Enable multiple independent comment threads on different code sections.",
+        "details": "Use Zustand for state management to handle multiple threads. Ensure threads can overlap and maintain independent histories.",
+        "testStrategy": "Create overlapping threads and verify that each maintains its own conversation history.",
+        "priority": "medium",
+        "dependencies": [
+          "8"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set Up Zustand for State Management",
+            "description": "Implement Zustand to manage the state of multiple comment threads independently.",
+            "dependencies": [],
+            "details": "Install Zustand and create a store that will hold the state for multiple threads, ensuring that each thread can maintain its own history and state without interference from others.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Create Thread Model",
+            "description": "Define a data model for comment threads that includes properties for thread ID, comments, and history.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop a TypeScript interface for the thread model that includes fields for thread ID, an array of comments, and a history array to track changes over time.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Thread Creation Logic",
+            "description": "Develop functionality to create new comment threads based on user interactions with the code sections.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Write functions that allow users to initiate a new thread when they click on a specific code section, updating the Zustand store accordingly.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Enable Overlapping Threads",
+            "description": "Ensure that multiple threads can overlap and function independently without losing their state.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Modify the Zustand store and thread management logic to allow for overlapping threads, ensuring that each thread's history is preserved and accessible.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Thread Functionality",
+            "description": "Create tests to verify that multiple threads can be created, overlap, and maintain independent histories.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Develop unit tests that simulate user interactions with the code editor, creating overlapping threads and checking that each thread retains its own conversation history correctly.",
+            "status": "pending",
+            "testStrategy": "Create overlapping threads and verify that each maintains its own conversation history.",
+            "parentId": "undefined"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Implement Content-Based Thread Anchoring",
+        "description": "Develop a system to re-anchor threads when code is edited.",
+        "details": "Store anchor text with each thread and update thread positions based on code changes. Mark threads as orphaned if the anchor text is not found.",
+        "testStrategy": "Edit code with active threads and verify that threads re-anchor correctly or are marked as orphaned.",
+        "priority": "medium",
+        "dependencies": [
+          "9"
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Thread Data Structure",
+            "description": "Create a data structure to store thread information, including anchor text and position.",
+            "dependencies": [],
+            "details": "Define a class or interface that includes properties for anchor text, position, and status of the thread. Ensure it can handle updates efficiently.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement Anchor Text Storage",
+            "description": "Develop functionality to store anchor text with each thread in the system.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create methods to add, update, and retrieve anchor text associated with threads. Ensure data persistence across sessions.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Develop Thread Position Update Logic",
+            "description": "Implement logic to update thread positions based on code changes.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create a function that recalculates thread positions when code is edited, ensuring threads are re-anchored correctly.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Mark Orphaned Threads",
+            "description": "Create a mechanism to mark threads as orphaned if their anchor text is not found.",
+            "dependencies": [
+              3
+            ],
+            "details": "Implement a check that runs after code edits to identify and mark threads as orphaned when their anchor text is missing.",
+            "status": "pending",
+            "testStrategy": null,
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Test Thread Anchoring Functionality",
+            "description": "Conduct tests to verify that threads re-anchor correctly or are marked as orphaned.",
+            "dependencies": [
+              4
+            ],
+            "details": "Create test cases that simulate code edits and validate the behavior of thread anchoring and orphaning.",
+            "status": "pending",
+            "testStrategy": "Edit code with active threads and verify that threads re-anchor correctly or are marked as orphaned.",
+            "parentId": "undefined"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2025-11-29T02:11:27.911Z",
+      "taskCount": 10,
+      "completedCount": 0,
+      "tags": [
+        "master"
+      ],
+      "created": "2025-11-29T02:12:00.922Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

@@ -1,0 +1,286 @@
+<context>
+# Overview
+Build a standalone AI assistant that provides intelligent, contextual code review feedback. Engineers often need quick feedback on specific sections of code, but traditional code review can be slow and generic AI chat interfaces lack precision. This challenge is to create a focused, block-level code review experience.
+
+The application allows users to paste code, select specific sections, and receive AI-powered feedback on those exact selections. Think of it as "inline comments meet AI assistant" - the AI understands the surrounding code context, not just the selected portion.
+
+# Core Features
+
+## 1. Code Editor Interface
+- Users can input and view code with syntax highlighting
+- Support for multiple programming languages
+- Clean, developer-focused UI
+- Monaco Editor integration with React
+
+## 2. Selection-Based Interaction
+- Users can highlight specific code sections (line ranges)
+- Visual feedback when code is selected
+- Ability to create multiple independent selections/threads
+- Selection handler tracks line ranges
+
+## 3. Contextual AI Responses
+- AI receives sufficient context (surrounding code, language, file type) to give meaningful feedback
+- Context strategy: Full file if <1000 lines, otherwise ±100 lines around selection + function/class scope
+- AI responses formatted as Markdown with code blocks
+- OpenAI API integration
+
+## 4. Inline Conversation Threads
+- Comments and AI responses visually tied to specific code sections
+- Threads anchored to code content (not just line numbers) using content-based anchoring
+- Visual indicators in editor gutter showing where threads exist
+- Thread panels display conversation history
+
+## 5. Multiple Conversation Threads
+- Support multiple independent discussions about different parts of the same code file
+- Threads can overlap (user can create Thread A on lines 5-10 and Thread B on lines 8-15)
+- Each thread maintains its own conversation history
+- Visual management of all active threads in sidebar
+
+## 6. Language Detection
+- Auto-detect programming language from code patterns
+- Handle edge cases where multiple languages exist in the same file
+- Fallback to manual language selection if auto-detection is uncertain
+- Syntax highlighting matches detected/selected language
+
+# User Experience
+
+## User Personas
+- Primary: Software developers who need quick code feedback
+- Use cases: Self-reviewing code, learning from AI suggestions, getting instant feedback without waiting for human reviewers
+
+## Key User Flows
+1. User pastes/writes code in editor → Language auto-detects → User highlights code block → User clicks "Ask AI" → Thread panel opens → User types question → AI responds with contextual, markdown-formatted feedback
+2. User creates first thread on lines 5-10 → User highlights different section (lines 15-20) → User creates second independent thread → Both threads visible and manageable
+3. User has thread on lines 10-15 → User edits code (adds/removes lines) → Thread automatically re-anchors to new location
+4. User has thread on specific code block → User deletes that code block → Thread marked as orphaned with visual indicator → User can delete orphaned thread
+
+## UI/UX Considerations
+- Fast, intuitive code selection and feedback
+- Clear visual indicators for thread locations
+- Natural conversation flow within each thread
+- Intelligent thread management when code changes
+- Polished, developer-focused UI
+- Thread indicators in editor gutter
+- Thread list in sidebar
+- Markdown rendering for AI responses with syntax highlighting
+</context>
+<PRD>
+# Technical Architecture
+
+## System Components
+- **CodeEditor Component**: Wraps Monaco Editor, handles code input and display
+- **ThreadPanel Component**: Displays individual thread conversation UI
+- **ThreadList Component**: Sidebar showing all active threads
+- **ThreadIndicator Component**: Visual markers in editor gutter
+- **Language Detection Service**: Auto-detect programming language from code patterns
+- **Context Extraction Service**: Extract relevant code context for AI prompts
+- **Thread Anchoring Service**: Re-anchor threads when code is edited
+- **OpenAI API Service**: Handle AI API calls and responses
+
+## Data Models
+
+### CommentThread Interface
+```typescript
+interface CommentThread {
+  id: string;
+  startLine: number;
+  endLine: number;
+  anchorText: string;  // Code content for re-anchoring
+  language: string;
+  comments: Array<{
+    id: string;
+    role: 'user' | 'assistant';
+    content: string;  // Markdown format
+    timestamp: number;
+  }>;
+  isResolved: boolean;
+  isOrphaned: boolean;  // True if anchor text not found after edit
+}
+```
+
+### App State (Zustand)
+```typescript
+interface AppState {
+  code: string;
+  language: string;
+  lineCount: number;
+  threads: Map<string, CommentThread>;
+  activeThreadId: string | null;
+  selectedRange: { startLine: number; endLine: number } | null;
+}
+```
+
+## APIs and Integrations
+- **OpenAI API**: GPT-4 or GPT-3.5-turbo for AI responses
+- Direct API calls from frontend (no backend required for MVP)
+- Environment variable for API key: `VITE_OPENAI_API_KEY`
+
+## Infrastructure Requirements
+- Web application (browser-based)
+- No backend server needed
+- Static hosting (Vercel, Netlify, GitHub Pages, etc.)
+- Modern browser support
+
+# Development Roadmap
+
+## Phase 1: Core UI Foundation
+- Initialize Vite + React + TypeScript project
+- Set up Monaco Editor with React wrapper
+- Configure Tailwind CSS
+- Set up ShadCN UI components (Button, Dialog, Dropdown)
+- Implement basic code editor with syntax highlighting
+- Create language detection utility (pattern-based with manual fallback)
+- Build language selector component
+- Implement basic selection handler (track line ranges)
+- Create thread UI structure (ThreadPanel, ThreadList components)
+- Set up basic Tailwind styling foundation
+
+## Phase 2: AI Integration
+- Set up OpenAI API service
+- Create environment variable configuration
+- Implement context extraction service:
+  - Full file if <1000 lines
+  - Otherwise: ±100 lines + function/class scope
+  - Parse code for function/class boundaries
+- Build prompt engineering with language context
+- Implement markdown rendering for AI responses (react-markdown with syntax highlighting)
+- Create comment input component
+- Build basic single-thread conversation flow
+- Handle AI API errors and loading states
+
+## Phase 3: Multiple Threads & Persistence
+- Set up Zustand store for thread management
+- Implement thread creation with anchor text storage
+- Build multiple independent threads support
+- Create content-based anchoring system:
+  - Store anchor text with each thread
+  - Search for anchor text on code changes
+  - Update thread line numbers when found
+  - Mark threads as orphaned if anchor not found
+- Implement thread re-anchoring on code edits
+- Build orphaned thread detection and handling
+- Create visual indicators for thread locations (gutter markers)
+- Implement thread deletion functionality
+- Add thread resolution/status management
+
+## Phase 4: Polish & Documentation
+- Handle edge cases:
+  - Very long files (>1000 lines)
+  - Multiple languages in file
+  - Overlapping thread selections
+  - Empty selections (prevent thread creation)
+  - Single-line selections (allow)
+- UI polish:
+  - Thread indicators with hover states
+  - Thread panel animations
+  - Loading states for AI responses
+  - Error handling UI
+- Write comprehensive README:
+  - How to run the application
+  - Key architectural decisions (especially thread persistence)
+  - Trade-offs made
+  - Known limitations
+- Test all key workflows
+- Code cleanup and comments
+- TypeScript type safety verification
+
+# Logical Dependency Chain
+
+## Foundation Layer (Must Build First)
+1. Project initialization (Vite + React + TypeScript)
+2. Monaco Editor setup
+3. Basic code input/display
+4. Language detection (even if basic)
+5. Selection tracking
+
+## Visible Frontend Layer (Quick Win)
+6. Thread UI components (even if not functional)
+7. Basic styling and layout
+8. Language selector UI
+
+## Core Functionality Layer
+9. Single thread creation
+10. OpenAI API integration
+11. Context extraction
+12. Basic AI conversation (single thread)
+
+## Advanced Features Layer
+13. Multiple threads support
+14. Thread state management (Zustand)
+15. Content-based anchoring
+16. Thread re-anchoring on edits
+17. Visual thread indicators
+
+## Polish Layer
+18. Edge case handling
+19. UI/UX improvements
+20. Documentation
+21. Testing and cleanup
+
+# Risks and Mitigations
+
+## Technical Challenges
+- **Thread anchoring complexity**: Content-based anchoring requires careful implementation. Mitigation: Start simple, test edge cases early.
+- **Context extraction accuracy**: Parsing function/class boundaries can be tricky. Mitigation: Use regex/pattern matching initially, can improve later.
+- **Language detection accuracy**: Auto-detection may not be perfect. Mitigation: Always provide manual fallback option.
+
+## MVP Scope
+- **Feature creep**: Many nice-to-have features. Mitigation: Focus on must-have features first, document bonus ideas for later.
+- **Thread persistence complexity**: Could be time-consuming. Mitigation: Start with basic implementation, improve iteratively.
+
+## Resource Constraints
+- **API costs**: OpenAI API usage. Mitigation: Use efficient context window strategy, consider rate limiting.
+- **Time constraints**: 1-day prototype. Mitigation: Prioritize core features, defer polish to Phase 4.
+
+# Appendix
+
+## Technical Stack
+- Frontend: React 18 + TypeScript
+- Editor: Monaco Editor (via `@monaco-editor/react`)
+- State Management: Zustand
+- UI Components: ShadCN UI
+- Styling: Tailwind CSS
+- AI Provider: OpenAI API (via `openai` npm package)
+- Build Tool: Vite
+- Language Detection: Custom implementation (with fallback to manual selection)
+
+## Key Dependencies
+- `react`, `react-dom`
+- `@monaco-editor/react`
+- `zustand`
+- `openai`
+- `shadcn/ui` components (Button, Dialog, Dropdown, etc.)
+- `tailwindcss`
+- `react-markdown` with syntax highlighting
+
+## Edge Cases to Handle
+- Very long files (>1000 lines): Context window strategy applies
+- Multiple languages in file: Use primary detected language, AI handles embedded languages contextually
+- Overlapping thread selections: Allow, but show visual indicator
+- Code edits during active threads: Re-anchor threads using content-based approach
+- Orphaned threads: Visual indicator + option to delete
+- Empty selections: Prevent thread creation
+- Single-line selections: Allow (common for asking about specific variables/functions)
+
+## Evaluation Criteria
+
+### Must Have
+- Working code selection and comment interface
+- Language auto-detection (with manual fallback)
+- AI integration that provides contextual responses
+- Multiple independent comment threads
+- Content-based thread persistence (threads re-anchor when code changes)
+- Markdown-formatted AI responses
+- Clean, understandable code
+- Context window management (full file <1000 lines, otherwise ±100 + scope)
+
+### Nice to Have
+- Polished UI/UX
+- Smart context management for AI prompts
+- Thoughtful edge case handling
+- Orphaned thread management
+- Clear documentation of trade-offs
+- Keyboard shortcuts
+- Thread collapsing/resolution
+</PRD>
+

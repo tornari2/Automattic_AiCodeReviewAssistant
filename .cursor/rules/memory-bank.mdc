@@ -1,0 +1,78 @@
+# Memory Bank System Rules
+
+## Description
+Rules for maintaining and using the Memory Bank system for project context across Cursor sessions.
+
+## Core Principle
+Cursor's memory resets between sessions. The Memory Bank is the ONLY source of truth for project context. ALL memory bank files MUST be read at the start of EVERY task.
+
+## Memory Bank Structure
+
+The Memory Bank consists of required core files in `memory-bank/`:
+
+1. **projectbrief.md** - Foundation document defining core requirements and goals
+2. **productContext.md** - Why the project exists, problems it solves, user experience goals
+3. **activeContext.md** - Current work focus, recent changes, next steps
+4. **systemPatterns.md** - System architecture, technical decisions, design patterns
+5. **techContext.md** - Technologies used, development setup, constraints
+6. **progress.md** - What works, what's left to build, current status, known issues
+
+## Workflows
+
+### Plan Mode
+1. Read ALL Memory Bank files
+2. Check if files are complete
+3. If incomplete, create plan to complete them
+4. Verify context
+5. Develop strategy
+6. Present approach
+
+### Act Mode
+1. Check Memory Bank for relevant context
+2. Update documentation as work progresses
+3. Update `.cursor/rules/` if new patterns discovered
+4. Execute task
+5. Document changes in appropriate memory bank files
+
+## Documentation Updates
+
+Memory Bank MUST be updated when:
+- Discovering new project patterns
+- After implementing significant changes
+- When user requests with **update memory bank** (MUST review ALL files)
+- When context needs clarification
+
+### Update Process
+When triggered by **update memory bank**:
+1. Review EVERY memory bank file
+2. Document current state accurately
+3. Clarify next steps
+4. Update `.cursor/rules/` if needed
+5. Focus particularly on `activeContext.md` and `progress.md`
+
+## File Hierarchy
+
+Files build upon each other:
+```
+projectbrief.md → productContext.md
+                → systemPatterns.md
+                → techContext.md
+                ↓
+         activeContext.md → progress.md
+```
+
+## Additional Context
+
+Create additional files/folders within `memory-bank/` for:
+- Complex feature documentation
+- Integration specifications
+- API documentation
+- Testing strategies
+- Deployment procedures
+
+## Critical Reminders
+
+- After every memory reset, begin completely fresh
+- Memory Bank and rules directory are the only links to previous work
+- They must be maintained with precision and clarity
+- Effectiveness depends entirely on their accuracy
